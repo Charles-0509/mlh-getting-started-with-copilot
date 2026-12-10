@@ -1,0 +1,20 @@
+{
+  "name": "mlh-getting-started-with-copilot",
+  "version": "1.0.0",
+  "description": "Mergington High School Extracurricular Activities portal built in TypeScript for MLH Global Hack Week: Open Source Week (Getting Started with Copilot).",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/activities.test.ts"
+  },
+  "keywords": [
+    "mlh",
+    "global-hack-week",
+    "open-source",
+    "github-copilot",
+    "typescript",
+    "codespaces"
+  ],
+  "author": "Charles Smith (Charles-0509)",
+  "license": "MIT"
+}
