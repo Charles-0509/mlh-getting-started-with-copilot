@@ -8,15 +8,103 @@
   </head>
   <body>
     <header class="site-header">
-      <h1>Mergington High School</h1>
-      <p>Extracurricular Activities Portal</p>
+      <div class="header-inner">
+        <p class="eyebrow">MLH Global Hack Week: Open Source Week</p>
+        <h1>Mergington High School</h1>
+        <p class="subtitle">Extracurricular Activities &amp; Club Registration Portal</p>
+        <dl class="stats-bar" aria-label="Portal statistics">
+          <div>
+            <dt>Active Clubs</dt>
+            <dd id="stat-clubs">—</dd>
+          </div>
+          <div>
+            <dt>Enrolled Students</dt>
+            <dd id="stat-enrolled">—</dd>
+          </div>
+          <div>
+            <dt>Open Spots</dt>
+            <dd id="stat-spots">—</dd>
+          </div>
+        </dl>
+      </div>
     </header>
+
     <main class="layout">
-      <section aria-labelledby="activities-heading">
-        <h2 id="activities-heading">Available Activities</h2>
+      <section class="signup-panel" aria-labelledby="signup-heading">
+        <h2 id="signup-heading">Sign Up for an Activity</h2>
+        <form id="signup-form" class="signup-form" novalidate>
+          <div class="field">
+            <label for="student-email">Student Email</label>
+            <span id="email-hint" class="hint">Format: name@mergington.edu</span>
+            <input
+              id="student-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              pattern="^[^\s@]+@mergington\.edu$"
+              placeholder="alex@mergington.edu"
+              aria-describedby="email-hint"
+              data-error="email-error"
+            />
+            <div id="email-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span>
+              Enter a valid school email ending in @mergington.edu.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="activity-select">Choose Activity</label>
+            <span id="activity-hint" class="hint">Pick any club with open spots</span>
+            <select
+              id="activity-select"
+              name="activity"
+              required
+              aria-describedby="activity-hint"
+              data-error="activity-error"
+            >
+              <option value="">Select an activity…</option>
+            </select>
+            <div id="activity-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span>
+              Please choose an extracurricular activity.
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Register Student</button>
+            <p id="form-feedback" class="feedback" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="activities-heading">
+        <div class="catalog-toolbar">
+          <h2 id="activities-heading">Available Activities</h2>
+          <div class="controls">
+            <div class="filter-chips" role="group" aria-label="Filter by category">
+              <button type="button" class="chip is-active" data-category="all">All</button>
+              <button type="button" class="chip" data-category="Intellectual">Intellectual</button>
+              <button type="button" class="chip" data-category="Sports">Sports</button>
+              <button type="button" class="chip" data-category="Arts">Arts</button>
+            </div>
+            <label class="visually-hidden" for="search-input">Search activities</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search clubs or schedules…"
+            />
+          </div>
+        </div>
+
         <div id="activities-grid" class="activities-grid"></div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <p>Built with TypeScript &amp; GitHub Copilot · Mergington High School Portal</p>
+    </footer>
+
     <script type="module" src="/app.js"></script>
   </body>
 </html>

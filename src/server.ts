@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, resolve } from "node:path";
+import { extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ActivityStore } from "./activities.ts";
 
@@ -39,21 +39,37 @@ export function createAppServer(store = new ActivityStore()) {
     const url = new URL(req.url ?? "/", "http://localhost");
 
     if (method === "GET" && url.pathname === "/api/activities") {
-      sendJson(res, 200, { activities: store.list() });
+      const category = url.searchParams.get("category") ?? undefined;
+      const q = url.searchParams.get("q") ?? undefined;
+      sendJson(res, 200, {
+        activities: store.list({ category, q }),
+        stats: store.stats(),
+      });
       return;
     }
 
     const signupMatch = /^\/api\/activities\/([a-z0-9-]+)\/signup$/.exec(url.pathname);
-    if (signupMatch && method === "POST") {
-      try {
-        const body = await readJsonBody(req);
-        const email = typeof body.email === "string" ? body.email : "";
-        const result = store.signup(signupMatch[1], email);
-        sendJson(res, result.status, result);
-      } catch {
-        sendJson(res, 400, { ok: false, status: 400, message: "Invalid JSON payload." });
+    if (signupMatch) {
+      const slug = signupMatch[1];
+
+      if (method === "POST") {
+        try {
+          const body = await readJsonBody(req);
+          const email = typeof body.email === "string" ? body.email : "";
+          const result = store.signup(slug, email);
+          sendJson(res, result.status, result);
+        } catch {
+          sendJson(res, 400, { ok: false, status: 400, message: "Invalid JSON payload." });
+        }
+        return;
       }
-      return;
+
+      if (method === "DELETE") {
+        const email = url.searchParams.get("email") ?? "";
+        const result = store.unregister(slug, email);
+        sendJson(res, result.status, result);
+        return;
+      }
     }
 
     if (method === "GET") {
